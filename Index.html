@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoboCalc</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #0c0c0c;
+            color: #00ffff;
+            font-family: 'Roboto Mono', monospace;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .calculator {
+            background-color: #1a1a1a;
+            border: 3px solid #00ffff;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 0 30px #00ffff50;
+            width: 320px;
+        }
+
+        .display {
+            margin-bottom: 20px;
+        }
+
+        #display {
+            width: 100%;
+            background-color: #0d0d0d;
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            color: #00ff00;
+            font-size: 3em;
+            text-align: right;
+            padding: 10px;
+            box-sizing: border-box;
+            font-weight: bold;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .btn {
+            background-color: #333333;
+            color: #00ffff;
+            border: 2px solid #00ffff;
+            border-radius: 10px;
+            font-size: 1.5em;
+            padding: 20px;
+            cursor: pointer;
+            transition: background-color 0.2s, box-shadow 0.2s;
+            font-family: 'Roboto Mono', monospace;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: #555555;
+            box-shadow: 0 0 15px #00ffff70;
+        }
+
+        .btn-clear {
+            background-color: #ff4d4d;
+            border-color: #ff4d4d;
+            color: #fff;
+        }
+
+        .btn-clear:hover {
+            background-color: #ff6666;
+            box-shadow: 0 0 15px #ff4d4d50;
+        }
+
+        .btn-operator {
+            background-color: #006666;
+            border-color: #00ffff;
+            color: #00ffff;
+        }
+
+        .btn-operator:hover {
+            background-color: #008888;
+            box-shadow: 0 0 15px #00ffff70;
+        }
+
+        .btn-equal {
+            background-color: #00ffff;
+            color: #1a1a1a;
+            grid-column: span 2;
+        }
+
+        .btn-equal:hover {
+            background-color: #00dddd;
+            box-shadow: 0 0 15px #00ffff70;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="display">
+            <input type="text" id="display" disabled>
+        </div>
+        <div class="buttons">
+            <button class="btn btn-clear">C</button>
+            <button class="btn btn-operator">(</button>
+            <button class="btn btn-operator">)</button>
+            <button class="btn btn-operator">/</button>
+
+            <button class="btn">7</button>
+            <button class="btn">8</button>
+            <button class="btn">9</button>
+            <button class="btn btn-operator">*</button>
+
+            <button class="btn">4</button>
+            <button class="btn">5</button>
+            <button class="btn">6</button>
+            <button class="btn btn-operator">-</button>
+            
+            <button class="btn">1</button>
+            <button class="btn">2</button>
+            <button class="btn">3</button>
+            <button class="btn btn-operator">+</button>
+            
+            <button class="btn">0</button>
+            <button class="btn">.</button>
+            <button class="btn btn-equal">=</button>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const display = document.getElementById('display');
+            const buttons = document.querySelectorAll('.btn');
+            let currentInput = '';
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const buttonText = button.textContent;
+
+                    if (buttonText === 'C') {
+                        currentInput = '';
+                        display.value = '';
+                    } else if (buttonText === '=') {
+                        try {
+                            currentInput = eval(currentInput.replace(/×/g, '*').replace(/÷/g, '/'));
+                            display.value = currentInput;
+                        } catch (e) {
+                            display.value = 'Error';
+                            currentInput = '';
+                        }
+                    } else {
+                        currentInput += buttonText;
+                        display.value = currentInput;
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
